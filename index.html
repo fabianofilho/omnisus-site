@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>omnisus: dados públicos de saúde do Brasil num lake, com procedência</title>
+<meta name="description" content="Biblioteca Python de código aberto que importa bases públicas de saúde do Brasil (DATASUS, IBGE, CNES) para um lake DuckLake, com a procedência necessária para citar cada resultado. Veja como instalar e dar os primeiros passos.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="omnisus: dados públicos de saúde do Brasil, com procedência">
+<meta property="og:description" content="Importa DATASUS, IBGE e CNES para um lake DuckLake no seu computador, no Google Drive ou na nuvem. Como instalar e começar.">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#223886">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Rubik:wght@500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-copiar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-fora" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></symbol>
+  <symbol id="i-baixo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></symbol>
+</svg>
+
+<header>
+  <div class="circ1"></div><div class="circ2"></div>
+  <div class="hwrap">
+    <nav aria-label="Principal">
+      <a class="marca" href="#topo">omnisus</a>
+      <div class="navlinks">
+        <a class="so-largo" href="#instalar">Instalar</a>
+        <a class="so-largo" href="#primeiros-passos">Primeiros passos</a>
+        <a class="so-largo" href="#bases">Bases</a>
+        <a href="https://raphaelfh.github.io/omnisus/">Documentação</a>
+        <a href="https://github.com/raphaelfh/omnisus">GitHub</a>
+      </div>
+    </nav>
+
+    <div class="eyebrow" id="topo"><i></i><span>LABDAPS · Código aberto · Biblioteca Python</span></div>
+    <h1>omnisus</h1>
+    <p class="lede">Importa bases públicas de saúde do Brasil (<b>DATASUS, IBGE e CNES</b>) para um lake
+      DuckLake, no seu computador, no Google Drive ou na nuvem, com a <b>procedência necessária para citar</b>
+      cada resultado.</p>
+
+    <div class="instalar-rapido">
+      <div class="codigo claro com-copia">
+        <pre><code>uv pip install omnisus</code></pre>
+        <button class="copiar" type="button" aria-label="Copiar o comando de instalação"><svg aria-hidden="true"><use href="#i-copiar"/></svg><span>Copiar</span></button>
+      </div>
+      <small>Python 3.12 ou mais novo. Sem o uv: <code>pip install omnisus</code></small>
+    </div>
+
+    <div class="acoes">
+      <a class="btn btn-verde" href="#instalar"><svg aria-hidden="true"><use href="#i-baixo"/></svg>Como instalar</a>
+      <a class="btn btn-linha" href="https://colab.research.google.com/github/raphaelfh/omnisus/blob/main/notebooks/colab.ipynb">Abrir no Colab<svg aria-hidden="true"><use href="#i-fora"/></svg></a>
+      <a class="btn btn-linha" href="https://raphaelfh.github.io/omnisus/">Documentação<svg aria-hidden="true"><use href="#i-fora"/></svg></a>
+    </div>
+
+    <div class="hfaixa">
+      <div class="logos">
+        <img src="assets/labdaps.png" alt="LABDAPS, Laboratório de Big Data e Análise Preditiva em Saúde" width="773" height="243">
+      </div>
+      <div class="hmeta"><a id="versao" href="https://pypi.org/project/omnisus/">omnisus no PyPI</a>Licença MIT · Python 3.12 ou mais novo</div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<div class="aviso" role="note">
+  <div class="rotulo">Em construção</div>
+  <p><b>A API ainda pode mudar entre versões menores</b>, e nem todo dicionário foi conferido contra o documento
+    oficial. Antes de publicar um número, confira as contagens, as colunas e os rótulos
+    (<a href="#confira">como conferir</a>). Um rótulo errado é um bug:
+    <a href="https://github.com/raphaelfh/omnisus/issues/new/choose">abra uma issue</a>.</p>
+</div>
+
+<section id="instalar">
+  <div class="stit">
+    <div class="snum"><b>01</b><i></i></div>
+    <h2>Instalar</h2>
+    <p>Você precisa de Python 3.12 ou mais novo. O caminho recomendado é o
+      <a href="https://docs.astral.sh/uv/">uv</a>; escolha abaixo onde vai rodar.</p>
+  </div>
+
+  <div class="card">
+    <div class="abas" role="tablist" aria-label="Onde você vai instalar">
+      <button class="aba" type="button" role="tab" id="aba-uv" aria-controls="painel-uv" aria-selected="true">Projeto uv</button>
+      <button class="aba" type="button" role="tab" id="aba-venv" aria-controls="painel-venv" aria-selected="false" tabindex="-1">Ambiente virtual</button>
+      <button class="aba" type="button" role="tab" id="aba-pip" aria-controls="painel-pip" aria-selected="false" tabindex="-1">pip</button>
+      <button class="aba" type="button" role="tab" id="aba-colab" aria-controls="painel-colab" aria-selected="false" tabindex="-1">Google Colab</button>
+    </div>
+
+    <div class="painel" role="tabpanel" id="painel-uv" aria-labelledby="aba-uv">
+      <p>Num projeto gerenciado pelo uv (crie um com <code>uv init</code>):</p>
+      <div class="codigo com-copia">
+        <pre><code>uv add omnisus</code></pre>
+        <button class="copiar" type="button" aria-label="Copiar"><svg aria-hidden="true"><use href="#i-copiar"/></svg><span>Copiar</span></button>
+      </div>
+    </div>
+    <div class="painel" role="tabpanel" id="painel-venv" aria-labelledby="aba-venv" hidden>
+      <p>Num ambiente virtual já criado (por exemplo com <code>uv venv</code>):</p>
+      <div class="codigo com-copia">
+        <pre><code>uv pip install omnisus</code></pre>
+        <button class="copiar" type="button" aria-label="Copiar"><svg aria-hidden="true"><use href="#i-copiar"/></svg><span>Copiar</span></button>
+      </div>
+    </div>
+    <div class="painel" role="tabpanel" id="painel-pip" aria-labelledby="aba-pip" hidden>
+      <p>Sem o uv, com o pip do seu ambiente:</p>
+      <div class="codigo com-copia">
+        <pre><code>pip install omnisus</code></pre>
+        <button class="copiar" type="button" aria-label="Copiar"><svg aria-hidden="true"><use href="#i-copiar"/></svg><span>Copiar</span></button>
+      </div>
+    </div>
+    <div class="painel" role="tabpanel" id="painel-colab" aria-labelledby="aba-colab" hidden>
+      <p>Numa célula do Colab. O extra <code>colab</code> traz o kernel do Jupyter, que a instalação base não instala:</p>
+      <div class="codigo com-copia">
+        <pre><code>!uv pip install -q <span class="s">"omnisus[colab]"</span></code></pre>
+        <button class="copiar" type="button" aria-label="Copiar"><svg aria-hidden="true"><use href="#i-copiar"/></svg><span>Copiar</span></button>
+      </div>
+    </div>
+
+    <div class="minis">
+      <div class="mini"><small>Atualizar</small><span><code>uv pip install -U omnisus</code>, ou <code>uv sync --upgrade-package omnisus</code> num projeto.</span></div>
+      <div class="mini"><small>Decodificador em Rust</small><span>Em Linux x86_64, macOS (arm64 e x86_64) e Windows x86_64 a instalação traz também o <code>omnisus-dbf</code>. Nas demais plataformas, o Python decodifica os mesmos arquivos.</span></div>
+      <div class="mini"><small>Conferir a instalação</small><span><code>omnisus doctor</code> mostra o <code>omnisus-dbf</code> instalado e qual decodificador está em uso.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="primeiros-passos">
+  <div class="stit">
+    <div class="snum"><b>02</b><i></i></div>
+    <h2>Primeiros passos</h2>
+    <p>Três linhas baixam os óbitos de Roraima em 2023, põem rótulos e conferem as colunas. O mesmo caminho
+      existe na linha de comando.</p>
+  </div>
+
+  <div class="grade-2">
+    <div class="card">
+      <div class="etapa"><b>1</b><h3>Em Python</h3></div>
+      <div class="codigo com-copia multi" data-lang="python">
+        <pre><code>import omnisus as sus
+
+dados = sus.load(<span class="s">"sim_obitos"</span>, years=[2023], ufs=[<span class="s">"RR"</span>])
+dados = sus.label(<span class="s">"sim_obitos"</span>, dados, columns=[<span class="s">"sexo"</span>, <span class="s">"racacor"</span>])
+sus.check_columns(<span class="s">"sim_obitos"</span>, dados)</code></pre>
+        <button class="copiar" type="button" aria-label="Copiar"><svg aria-hidden="true"><use href="#i-copiar"/></svg><span>Copiar</span></button>
+      </div>
+      <p><code>load</code> baixa e devolve as linhas, <code>label</code> acrescenta <code>sexo_rotulo</code> e
+        <code>racacor_rotulo</code>, e <code>check_columns</code> mostra vazios, códigos sem rótulo e datas.
+        Toda função documenta seus parâmetros com um exemplo: <code>help(sus.load)</code>.</p>
+    </div>
+
+    <div class="card">
+      <div class="etapa"><b>2</b><h3>Onde o lake fica</h3></div>
+      <div class="codigo com-copia multi" data-lang="python">
+        <pre><code>import omnisus as sus
+
+sus.set_lake_dir(<span class="s">"~/omnisus"</span>)</code></pre>
+        <button class="copiar" type="button" aria-label="Copiar"><svg aria-hidden="true"><use href="#i-copiar"/></svg><span>Copiar</span></button>
+      </div>
+      <p>Por padrão o lake fica em <code>data/raw/</code> no diretório de trabalho, e um segundo
+        <code>load</code> do mesmo recorte não baixa nada. Para guardar em outro lugar, diga uma vez no começo do
+        notebook. No Colab, aponte para o Google Drive e os dados sobrevivem ao fim da sessão
+        (<a href="https://raphaelfh.github.io/omnisus/guides/getting-started/">como fazer</a>).</p>
+    </div>
+
+    <div class="card">
+      <div class="etapa"><b>3</b><h3>Na linha de comando</h3></div>
+      <div class="codigo com-copia multi" data-lang="bash">
+        <pre><code>omnisus inventory sim_obitos --refresh
+omnisus import sim_obitos --plan inventory --year 2023 --ufs RR
+omnisus query <span class="s">"SELECT count(*) FROM lake.sim_obitos WHERE ano=2023 AND uf='RR'"</span></code></pre>
+        <button class="copiar" type="button" aria-label="Copiar"><svg aria-hidden="true"><use href="#i-copiar"/></svg><span>Copiar</span></button>
+      </div>
+      <p><code>inventory</code> lista o que o servidor do DATASUS publica agora, <code>import</code> traz o recorte
+        para o lake e <code>query</code> consulta em SQL. Importar o mesmo recorte de novo acrescenta as linhas outra
+        vez; use <code>--policy skip_same</code> para pular o que já foi publicado.</p>
+    </div>
+
+    <div class="card">
+      <div class="etapa"><b>4</b><h3>Importar, consultar e citar</h3></div>
+      <div class="codigo com-copia multi" data-lang="python">
+        <pre><code>import omnisus as sus
+
+report = sus.import_research(
+    <span class="s">"sim_obitos"</span>,
+    scopes=sus.available(<span class="s">"sim_obitos"</span>, years=[2023], ufs=[<span class="s">"RR"</span>]),
+    run_id=<span class="s">"sim-rr-2023-01"</span>,
+)
+with sus.LakeReader() as reader:
+    snapshot_id = sus.latest_snapshot_id(reader)
+    citacao = sus.cite(reader, dataset=<span class="s">"sim_obitos"</span>, snapshot_id=snapshot_id, run_id=<span class="s">"sim-rr-2023-01"</span>)
+    df = reader.connect().sql(
+        <span class="s">"SELECT count(*) AS obitos FROM lake.sim_obitos WHERE ano=2023 AND uf='RR'"</span>
+    ).pl()
+print(citacao.text)</code></pre>
+        <button class="copiar" type="button" aria-label="Copiar"><svg aria-hidden="true"><use href="#i-copiar"/></svg><span>Copiar</span></button>
+      </div>
+      <p>Cada importação fica registrada com o arquivo de origem, o SHA-256 dele e a execução que o publicou.
+        <code>import_research</code> pula o recorte que já foi publicado com a mesma origem, e
+        <code>sus.cite</code> devolve a citação do que a análise leu, presa ao <code>snapshot_id</code>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="sem-instalar">
+  <div class="stit">
+    <div class="snum"><b>03</b><i></i></div>
+    <h2>Experimente sem instalar nada</h2>
+    <p>Os dois caminhos abrem no navegador e usam a mesma biblioteca.</p>
+  </div>
+  <div class="grade-2">
+    <div class="card">
+      <span class="verbo">Google Colab</span>
+      <h3>A biblioteca de ponta a ponta, com Roraima</h3>
+      <p>O notebook baixa os óbitos de 2022 e as AIH processadas em janeiro de 2023, confere as colunas, põe
+        rótulos, usa idade e sexo harmonizados, agrupa as causas pela CID-10 em polars e em SQL, calcula óbitos por
+        100 mil habitantes com o censo do IBGE e imprime a citação. O lake pode ficar no seu Google Drive.</p>
+      <div class="acoes">
+        <a class="btn btn-verde" href="https://colab.research.google.com/github/raphaelfh/omnisus/blob/main/notebooks/colab.ipynb">Abrir no Colab<svg aria-hidden="true"><use href="#i-fora"/></svg></a>
+      </div>
+    </div>
+    <div class="card">
+      <span class="verbo">marimo no navegador (molab)</span>
+      <h3>Um notebook por base, com as mesmas seis etapas</h3>
+      <p>Bom para ler o passo a passo de cada base. O download do DATASUS quase sempre falha na rede do molab:
+        para baixar dados, use o Colab ou o seu computador.</p>
+      <div class="acoes">
+        <a class="btn btn-verde" href="https://molab.marimo.io/github/raphaelfh/omnisus/blob/main/notebooks/sim_obitos.py">Abrir no molab<svg aria-hidden="true"><use href="#i-fora"/></svg></a>
+      </div>
+      <p>No seu computador, com o uv, um comando abre o mesmo notebook num ambiente isolado:</p>
+      <div class="codigo com-copia multi" data-lang="bash">
+        <pre><code>git clone https://github.com/raphaelfh/omnisus.git
+cd omnisus
+uvx marimo edit --sandbox notebooks/sim_obitos.py</code></pre>
+        <button class="copiar" type="button" aria-label="Copiar"><svg aria-hidden="true"><use href="#i-copiar"/></svg><span>Copiar</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="o-que-faz">
+  <div class="stit">
+    <div class="snum"><b>04</b><i></i></div>
+    <h2>O que a biblioteca faz</h2>
+  </div>
+  <div class="grade-4">
+    <div class="card">
+      <span class="verbo">Baixa</span>
+      <p>Os arquivos DBC do FTP do DATASUS, a população do IBGE e os nomes de estabelecimentos da API do CNES.</p>
+    </div>
+    <div class="card">
+      <span class="verbo">Decodifica</span>
+      <p>DBC e DBF em lotes gravados em disco: em Rust (<code>omnisus-dbf</code>) onde há pacote publicado, em
+        Python nas demais plataformas.</p>
+    </div>
+    <div class="card">
+      <span class="verbo">Guarda</span>
+      <p>Parquet num catálogo DuckLake (SQLite ou PostgreSQL). Cada recorte importado fica registrado com os
+        arquivos de origem e o SHA-256 de cada um.</p>
+    </div>
+    <div class="card">
+      <span class="verbo">Rotula</span>
+      <p>Códigos e colunas, com dicionários em que cada afirmação cita um documento oficial. Um código que o
+        dicionário não conhece fica sem rótulo; ele nunca é adivinhado.</p>
+    </div>
+  </div>
+</section>
+
+<section id="bases">
+  <div class="stit">
+    <div class="snum"><b>05</b><i></i></div>
+    <h2>Qual base responde à sua pergunta</h2>
+    <p>As bases que têm perfil e notebook. Leia o perfil antes de contar: ele diz o que uma linha representa, de
+      onde vêm as datas e os municípios e o que ainda está em aberto.</p>
+  </div>
+  <div class="caixa" tabindex="0" role="region" aria-label="Tabela de perguntas e bases">
+    <table>
+      <thead><tr><th>Pergunta</th><th>Base</th><th>Perfil</th><th>Notebook</th></tr></thead>
+      <tbody>
+        <tr><td>Quantas pessoas morreram, de quê, onde moravam?</td><td>SIM · óbitos</td><td><a href="https://raphaelfh.github.io/omnisus/sources/sim_obitos/">perfil</a></td><td><a href="https://github.com/raphaelfh/omnisus/blob/main/notebooks/sim_obitos.py">sim_obitos.py</a></td></tr>
+        <tr><td>Quantos nasceram, com que peso, com quantas consultas de pré-natal?</td><td>SINASC · nascidos vivos</td><td><a href="https://raphaelfh.github.io/omnisus/sources/sinasc_nascidos_vivos/">perfil</a></td><td><a href="https://github.com/raphaelfh/omnisus/blob/main/notebooks/sinasc_nascidos_vivos.py">sinasc_nascidos_vivos.py</a></td></tr>
+        <tr><td>Quantas internações hospitalares foram registradas, por qual diagnóstico?</td><td>SIH · AIH reduzida</td><td><a href="https://raphaelfh.github.io/omnisus/sources/sih_aih_reduzida/">perfil</a></td><td><a href="https://github.com/raphaelfh/omnisus/blob/main/notebooks/sih_aih_reduzida.py">sih_aih_reduzida.py</a></td></tr>
+        <tr><td>Que produção ambulatorial foi registrada (BPA-I, APAC, RAAS)?</td><td>SIA · produção ambulatorial</td><td><a href="https://raphaelfh.github.io/omnisus/sources/sia/">perfil</a></td><td><a href="https://github.com/raphaelfh/omnisus/blob/main/notebooks/sia.py">sia.py</a></td></tr>
+        <tr><td>Quais estabelecimentos de saúde existem, onde, de que tipo?</td><td>CNES · estabelecimentos</td><td><a href="https://raphaelfh.github.io/omnisus/sources/cnes_estabelecimentos/">perfil</a></td><td><a href="https://github.com/raphaelfh/omnisus/blob/main/notebooks/cnes_estabelecimentos.py">cnes_estabelecimentos.py</a></td></tr>
+        <tr><td>Qual população usar como denominador de uma taxa?</td><td>IBGE · população</td><td><a href="https://raphaelfh.github.io/omnisus/sources/ibge_populacao/">perfil</a></td><td><a href="https://github.com/raphaelfh/omnisus/blob/main/notebooks/ibge_populacao.py">ibge_populacao.py</a></td></tr>
+        <tr><td>Quantas notificações de dengue, e como foram classificadas?</td><td>SINAN · dengue</td><td><a href="https://raphaelfh.github.io/omnisus/sources/sinan_dengue/">perfil</a></td><td><a href="https://github.com/raphaelfh/omnisus/blob/main/notebooks/sinan.py">sinan.py</a></td></tr>
+        <tr><td>Quantas notificações de tuberculose, e como terminou o tratamento?</td><td>SINAN · tuberculose</td><td><a href="https://raphaelfh.github.io/omnisus/sources/sinan_tuberculose/">perfil</a></td><td><a href="https://github.com/raphaelfh/omnisus/blob/main/notebooks/sinan.py">sinan.py</a></td></tr>
+        <tr><td>Quantas notificações de hanseníase, e como terminou o tratamento?</td><td>SINAN · hanseníase</td><td><a href="https://raphaelfh.github.io/omnisus/sources/sinan_hanseniase/">perfil</a></td><td><a href="https://github.com/raphaelfh/omnisus/blob/main/notebooks/sinan.py">sinan.py</a></td></tr>
+        <tr><td>Quantas notificações de doença de Chagas aguda?</td><td>SINAN · Chagas aguda</td><td><a href="https://raphaelfh.github.io/omnisus/sources/sinan_chagas/">perfil</a></td><td><a href="https://github.com/raphaelfh/omnisus/blob/main/notebooks/sinan.py">sinan.py</a></td></tr>
+        <tr><td>Que medicamentos o SUS registrou em APAC, e que estoque aparece?</td><td>Medicamentos</td><td><a href="https://raphaelfh.github.io/omnisus/sources/medicamentos/">perfil</a></td><td><a href="https://github.com/raphaelfh/omnisus/blob/main/notebooks/medicamentos.py">medicamentos.py</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="nota">A lista completa, por sistema (CNES, SIA, SIH, SIM, SINAN e SINASC), com cobertura, o que passar em
+    <code>ufs</code> e <code>months</code> e quais colunas têm rótulo, está em
+    <a href="https://raphaelfh.github.io/omnisus/datasets/">Bases e argumentos</a>.
+    <code>sus.describe_datasets()</code> devolve a mesma tabela na versão instalada.</p>
+</section>
+
+<section id="confira">
+  <div class="stit">
+    <div class="snum"><b>06</b><i></i></div>
+    <h2>Confira antes de usar</h2>
+    <p>O omnisus registra de onde veio cada linha, mas a conferência do número é sua.</p>
+  </div>
+  <div class="grade-3">
+    <div class="card">
+      <h3>Contagens</h3>
+      <p>Compare o total de linhas com o que o DATASUS publica (TabNet, painéis oficiais) antes de analisar.
+        <code>sus.check_columns</code> mostra, por coluna, a proporção de vazios, os códigos que o dicionário não
+        conhece e as datas mínima e máxima.</p>
+    </div>
+    <div class="card">
+      <h3>Rótulos</h3>
+      <p>Cada mapa de códigos diz se foi conferido no documento oficial: <code>verified_in_source</code>,
+        <code>conflicting</code> ou <code>unreviewed</code>. Só use um rótulo <code>unreviewed</code> ou
+        <code>conflicting</code> depois de conferir o documento você mesmo.</p>
+    </div>
+    <div class="card">
+      <h3>Escopo das regras</h3>
+      <p>Idade em anos, sexo e datas harmonizados só aparecem para os arquivos cujo SHA-256 foi auditado
+        (<code>describe_dataset(...)["analytics"]</code>). Os outros saem como publicados.</p>
+    </div>
+  </div>
+</section>
+
+<section id="links">
+  <div class="stit">
+    <div class="snum"><b>07</b><i></i></div>
+    <h2>Para ir além</h2>
+  </div>
+  <div class="grade-3">
+    <a class="link-card" href="https://raphaelfh.github.io/omnisus/pesquisa/"><b>Guia do pesquisador<svg aria-hidden="true"><use href="#i-fora"/></svg></b><span>Qual base responde a cada pergunta, o que um registro representa e como citar.</span></a>
+    <a class="link-card" href="https://raphaelfh.github.io/omnisus/guides/getting-started/"><b>Getting Started<svg aria-hidden="true"><use href="#i-fora"/></svg></b><span>Onde fica o lake, Colab, linha de comando e lakes na nuvem.</span></a>
+    <a class="link-card" href="https://raphaelfh.github.io/omnisus/datasets/"><b>Bases e argumentos<svg aria-hidden="true"><use href="#i-fora"/></svg></b><span>Cada base, por sistema, com cobertura e colunas com rótulo.</span></a>
+    <a class="link-card" href="https://raphaelfh.github.io/omnisus/dicionario/"><b>Dicionário de dados<svg aria-hidden="true"><use href="#i-fora"/></svg></b><span>De onde vem cada rótulo e como conferir um deles.</span></a>
+    <a class="link-card" href="https://raphaelfh.github.io/omnisus/api/"><b>API<svg aria-hidden="true"><use href="#i-fora"/></svg></b><span>Todas as funções, geradas do código a cada versão.</span></a>
+    <a class="link-card" href="https://github.com/raphaelfh/omnisus/blob/main/CONTRIBUTING.md"><b>Como contribuir<svg aria-hidden="true"><use href="#i-fora"/></svg></b><span>Um rótulo errado, uma base que falta ou uma contagem que não bate são boas primeiras issues.</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="logos">
+    <img src="assets/labdaps.png" alt="LABDAPS, Laboratório de Big Data e Análise Preditiva em Saúde" width="773" height="243">
+  </div>
+  <p>omnisus é código aberto, sob licença <a href="https://github.com/raphaelfh/omnisus/blob/main/LICENSE">MIT</a>.
+    Código, issues e histórico em <a href="https://github.com/raphaelfh/omnisus">github.com/raphaelfh/omnisus</a>;
+    pacote em <a href="https://pypi.org/project/omnisus/">pypi.org/project/omnisus</a>.</p>
+  <p>Os dados são publicados pelo DATASUS, pelo IBGE e pelo CNES. Esta página é estática e não coleta dados de quem
+    visita.</p>
+</footer>
+
+</main>
+
+<script src="main.js" defer></script>
+</body>
+</html>
