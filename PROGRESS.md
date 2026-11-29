@@ -29,8 +29,8 @@ Site próprio do omnisus para mostrar o que é e como instalar, com o design do 
   domínio próprio. O repositório não está ligado à Vercel: o deploy é manual.
 
 ## Próximos passos
-1. Avisar o Raphael por WhatsApp (decidido em 29/11/2026); o texto passa pelo Fabiano antes
-   de sair.
+1. Aguardar a resposta do Raphael: o aviso foi ao grupo "Omnisus + LabSUS" (7 participantes)
+   em 29/11/2026, 14:42.
 2. Domínio próprio é opcional.
 3. Depois da resposta do Raphael: se fizer sentido, pôr o link do site no README e no campo
    Homepage do repositório dele.
