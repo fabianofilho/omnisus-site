@@ -21,23 +21,23 @@ Site próprio do omnisus para mostrar o que é e como instalar, com o design do 
 - Segunda tentativa de executar `sus.load` em 29/11/2026, de outro Mac e outra rede: a
   listagem do FTP passou uma vez e o download de `DORR2023.dbc` falhou nas 3 tentativas. Os
   trechos que baixam dados seguem sem execução.
-- O domínio antigo `omnisus-site.vercel.app` segue ligado ao projeto, sem apontar para nada
-  (404). Um `vercel deploy --prod` simples o religaria; ver Próximos passos.
+- O domínio antigo `omnisus-site.vercel.app` saiu do projeto em 29/11/2026, removido pelo
+  painel da Vercel (Domains, Disconnect Domain). Conferido pela API: o projeto lista só
+  `omni-sus.vercel.app`, e o site segue em 200. Inferido, não testado: um `vercel deploy --prod`
+  simples agora só liga `omni-sus.vercel.app`, sem precisar de `--skip-domain` e `alias set`.
 - Código em https://github.com/fabianofilho/omnisus-site (público desde 29/11/2026), branch `main`. Sem
   domínio próprio. O repositório não está ligado à Vercel: o deploy é manual.
 
 ## Próximos passos
 1. Avisar o Raphael por WhatsApp (decidido em 29/11/2026); o texto passa pelo Fabiano antes
    de sair.
-2. Tirar `omnisus-site.vercel.app` do projeto: o Fabiano decidiu tirar em 29/11/2026, mas a
-   remoção pela CLI (`vercel api ... -X DELETE`) pede confirmação que o Claude não pode dar.
-   Fazer no painel da Vercel (Settings, Domains) ou rodar o comando à mão. Até lá, para
-   atualizar o site: `vercel deploy --prod --skip-domain` e depois
-   `vercel alias set <url-do-deploy> omni-sus.vercel.app`.
-3. Domínio próprio é opcional.
-4. Depois da resposta do Raphael: se fizer sentido, pôr o link do site no README e no campo
+2. Domínio próprio é opcional.
+3. Depois da resposta do Raphael: se fizer sentido, pôr o link do site no README e no campo
    Homepage do repositório dele.
-5. Executar `sus.load`, `import_research` e `sus.cite` quando o FTP do DATASUS responder.
+4. Executar `sus.load`, `import_research` e `sus.cite` quando o FTP do DATASUS responder.
+5. No próximo deploy, conferir a lista de domínios do projeto depois do `vercel deploy --prod`
+   (a remoção pela CLI, `vercel api ... -X DELETE`, pede confirmação que o Claude não pode dar;
+   pelo painel funciona).
 
 ## Decisões e motivos
 - HTML estático na Vercel, não Streamlit: página de instalação não precisa de servidor, e o
