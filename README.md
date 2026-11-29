@@ -25,6 +25,16 @@ porque o FTP do DATASUS não respondeu no teste. Quando a biblioteca mudar, atua
 A versão mostrada no topo é lida do PyPI no navegador; a lista de bases não traz
 contagens para não envelhecer.
 
+## Imagem de compartilhamento
+
+`assets/og.png` (1200x630) sai de `og/og.html`, que não vai para a hospedagem. Para gerar de novo:
+
+```bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=8000 --screenshot="$PWD/assets/og.png" "file://$PWD/og/og.html"
+```
+
+As metatags `og:url` e `og:image` no `index.html` levam o endereço `https://omni-sus.vercel.app`; se o domínio mudar, troque lá.
+
 ## Publicar
 
 Qualquer hospedagem de arquivos estáticos serve. Na Vercel, sem configuração:

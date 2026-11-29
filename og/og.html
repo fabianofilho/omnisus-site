@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Fonte da imagem de compartilhamento (assets/og.png, 1200x630). Como gerar: ver README.md. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Rubik:wght@600&display=swap">
+<style>
+  *{box-sizing:border-box;margin:0}
+  html,body{width:1200px;height:630px;overflow:hidden}
+  body{background:#223886;color:#FDFDFB;font:400 30px/1.45 'Public Sans',sans-serif;position:relative;
+    -webkit-font-smoothing:antialiased}
+  .circ1{position:absolute;right:-200px;top:-230px;width:640px;height:640px;border-radius:50%;border:2px solid rgba(214,220,234,.14)}
+  .circ2{position:absolute;right:-30px;top:-70px;width:340px;height:340px;border-radius:50%;border:2px solid rgba(158,200,59,.35)}
+  .wrap{position:absolute;inset:0;padding:64px 72px 56px;display:flex;flex-direction:column}
+  .eyebrow{display:flex;align-items:center;gap:16px}
+  .eyebrow i{display:block;width:40px;height:5px;background:#9EC83B;border-radius:3px}
+  .eyebrow span{font-size:20px;font-weight:600;letter-spacing:3.5px;text-transform:uppercase;color:#9EC83B}
+  h1{font:600 132px/1 Rubik,sans-serif;letter-spacing:-3px;margin-top:34px}
+  p{margin-top:26px;max-width:900px;color:#D6DCEA}
+  p b{font-weight:600;color:#FDFDFB}
+  .base{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:32px}
+  code{font:500 26px/1 ui-monospace,"SF Mono",Menlo,monospace;background:#16234F;color:#E9EDF6;
+    padding:18px 26px;border-radius:12px;border:1px solid rgba(214,220,234,.18)}
+  img{height:64px;width:auto;display:block;filter:brightness(0) invert(1)}
+</style>
+</head>
+<body>
+<div class="circ1"></div><div class="circ2"></div>
+<div class="wrap">
+  <div class="eyebrow"><i></i><span>LABDAPS · Código aberto · Biblioteca Python</span></div>
+  <h1>omnisus</h1>
+  <p>Bases públicas de saúde do Brasil (<b>DATASUS, IBGE e CNES</b>) num lake DuckLake, com a
+    <b>procedência necessária para citar</b> cada resultado.</p>
+  <div class="base">
+    <code>uv pip install omnisus</code>
+    <img src="../assets/labdaps.png" alt="">
+  </div>
+</div>
+</body>
+</html>
