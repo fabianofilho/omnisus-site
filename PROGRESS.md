@@ -1,5 +1,7 @@
 # PROGRESS: omnisus-site
 
+Estado vivo e próximos passos migraram para TODO.md; este arquivo é o registro histórico.
+
 ## Objetivo
 Site próprio do omnisus para mostrar o que é e como instalar, com o design do LABDAPS.
 
