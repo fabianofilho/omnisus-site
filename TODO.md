@@ -12,7 +12,7 @@ Página estática de entrada do omnisus, no ar em omni-sus.vercel.app. Aguarda a
 
 ### EM PROGRESSO (parado aqui, para retomar)
 - [ ] **Resposta do Raphael ao aviso de 29/11/2026**: o aviso foi ao grupo "Omnisus + LabSUS" (7 participantes) em 29/11/2026, 14:42. O site segue no ar enquanto isso.
-  - **Como retomar:** `cd ~/Projetos/omnisus-site && git log --oneline | head -5` e ver a conversa do grupo.
+  - **Como retomar:** na raiz do repositório, `git log --oneline | head -5` e ver a conversa do grupo.
 
 ### PROXIMOS PASSOS NA ORDEM
 - [ ] **Aguardar a resposta do Raphael**: é o que destrava os passos seguintes; fonte: PROGRESS.md, Próximos passos, item 1.
